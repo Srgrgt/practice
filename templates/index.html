@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Аптека - Управление ассортиментом</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }
+        h1 { color: #333; }
+        .btn { padding: 8px 12px; text-decoration: none; border-radius: 4px; color: white; display: inline-block; font-size: 14px;}
+        .btn-add { background-color: #28a745; margin-bottom: 15px; }
+        .btn-edit { background-color: #007bff; }
+        .btn-del { background-color: #dc3545; }
+        table { border-collapse: collapse; width: 100%; background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #0056b3; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .actions { display: flex; gap: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Управление ассортиментом аптеки</h1>
+    <a href="/add" class="btn btn-add">➕ Добавить новое лекарство</a>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Форма</th>
+            <th>Дозировка</th>
+            <th>Цена (руб)</th>
+            <th>Срок годности</th>
+            <th>Производитель</th>
+            <th>Действия</th>
+        </tr>
+        {{range .medicines}}
+        <tr>
+            <td>{{.MedicineID}}</td>
+            <td>{{.Name}}</td>
+            <td>{{.Form}}</td>
+            <td>{{.Dosage}}</td>
+            <td>{{.Price}}</td>
+            <td>{{.ExpiryDate}}</td>
+            <td>{{.ManufName}}</td>
+            <td class="actions">
+                <a href="/edit/{{.MedicineID}}" class="btn btn-edit">✏️ Изменить</a>
+                <a href="/delete/{{.MedicineID}}" class="btn btn-del" onclick="return confirm('Удалить это лекарство?')">🗑️ Удалить</a>
+            </td>
+        </tr>
+        {{end}}
+    </table>
+</body>
+</html>

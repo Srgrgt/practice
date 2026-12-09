@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Заказ оформлен</title>
+    <style>
+        body { font-family: Arial; text-align: center; padding: 80px; background: #f0f7f0; }
+        .box { background: white; max-width: 500px; margin: 0 auto; padding: 40px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        h1 { color: #2e7d32; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h1>✅ Заказ оформлен!</h1>
+    <p>Спасибо, {{.name}}! Мы свяжемся с вами по телефону {{.phone}} для подтверждения доставки по адресу: {{.address}}.</p>
+    <p><a href="/">Вернуться в магазин</a></p>
+</div>
+</body>
+</html>

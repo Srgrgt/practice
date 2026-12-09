@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Корзина и Заказ — Аптека</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f0f7f0; margin: 0; }
+        header { background: #2e7d32; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        header h1 { margin: 0; font-size: 24px; }
+        nav a { color: white; text-decoration: none; margin-left: 20px; font-size: 16px; }
+        nav a:hover { text-decoration: underline; }
+        .cart-badge { background: #c62828; padding: 2px 8px; border-radius: 10px; font-size: 14px; margin-left: 5px; }
+        .container { max-width: 800px; margin: 30px auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #e8f5e9; color: #1b5e20; }
+        .total { font-size: 24px; font-weight: bold; color: #c62828; text-align: right; margin: 20px 0; }
+        .checkout-form input { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+        .checkout-form button { width: 100%; padding: 14px; background: #c62828; color: white; border: none; border-radius: 6px; font-size: 18px; cursor: pointer; margin-top: 10px; }
+        .remove-btn { color: #c62828; background: none; border: none; cursor: pointer; font-size: 14px; text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🌿 Аптека Здоровье</h1>
+        <nav>
+            <a href="/">Главная</a>
+            <a href="/catalog">Ассортимент</a>
+            <a href="/cart">Корзина <span class="cart-badge">{{.cartCount}}</span></a>
+        </nav>
+    </header>
+    <div class="container">
+        <h2>Ваш заказ</h2>
+        {{if .items}}
+        <table>
+            <tr><th>Товар</th><th>Форма</th><th>Цена</th><th>Кол-во</th><th>Сумма</th><th></th></tr>
+            {{range .items}}
+            <tr>
+                <td>{{.Name}}</td>
+                <td>{{.Form}} {{.Dosage}}</td>
+                <td>{{.Price}} ₽</td>
+                <td>{{.Quantity}}</td>
+                <td>{{.Total}} ₽</td>
+                <td>
+                    <form method="POST" action="/cart/remove/{{.MedicineID}}" style="display:inline;">
+                        <button type="submit" class="remove-btn">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+            {{end}}
+        </table>
+        <div class="total">Итого к оплате: {{.total}} ₽</div>
+        <h3>Оформление заказа</h3>
+        <form method="POST" action="/cart/checkout" class="checkout-form">
+            <input type="text" name="name" placeholder="Ваше имя" required>
+            <input type="tel" name="phone" placeholder="Номер телефона" required>
+            <input type="text" name="address" placeholder="Адрес доставки" required>
+            <button type="submit">Подтвердить заказ</button>
+        </form>
+        {{else}}
+        <p style="text-align:center; font-size:18px;">Ваша корзина пуста. <br><br> <a href="/catalog" style="color:#2e7d32; font-weight:bold;">Перейти в ассортимент</a></p>
+        {{end}}
+    </div>
+</body>
+</html>

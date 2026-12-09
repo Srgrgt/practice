@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Аптека Здоровье — Главная</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f0f7f0; color: #333; }
+        header { background: #2e7d32; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        header h1 { margin: 0; font-size: 24px; }
+        nav a { color: white; text-decoration: none; margin-left: 20px; font-size: 16px; }
+        nav a:hover { text-decoration: underline; }
+        .cart-badge { background: #c62828; padding: 2px 8px; border-radius: 10px; font-size: 14px; margin-left: 5px; }
+        .hero { background: linear-gradient(135deg, #2e7d32, #66bb6a); color: white; padding: 80px 20px; text-align: center; }
+        .hero h2 { font-size: 42px; margin: 0 0 20px; }
+        .hero p { font-size: 20px; max-width: 600px; margin: 0 auto 30px; }
+        .btn { padding: 12px 30px; font-size: 18px; text-decoration: none; border-radius: 30px; font-weight: bold; display: inline-block; transition: 0.3s; }
+        .btn-primary { background: white; color: #2e7d32; }
+        .btn-primary:hover { background: #e8f5e9; }
+        .features { max-width: 1000px; margin: -40px auto 40px; display: flex; gap: 20px; padding: 0 20px; position: relative; z-index: 10; }
+        .feature-card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); flex: 1; text-align: center; }
+        .feature-card h3 { color: #2e7d32; margin-top: 0; }
+        .about { max-width: 800px; margin: 0 auto 60px; text-align: center; padding: 0 20px; line-height: 1.6; font-size: 17px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🌿 Аптека Здоровье</h1>
+        <nav>
+            <a href="/">Главная</a>
+            <a href="/catalog">Ассортимент</a>
+            <a href="/cart">Корзина <span class="cart-badge">{{.cartCount}}</span></a>
+        </nav>
+    </header>
+    <div class="hero">
+        <h2>Ваше здоровье — наш приоритет</h2>
+        <p>Широкий выбор сертифицированных лекарственных средств, быстрая доставка и консультация фармацевта.</p>
+        <a href="/catalog" class="btn btn-primary">Перейти к покупкам</a>
+    </div>
+    <div class="features">
+        <div class="feature-card">
+            <h3>✅ Только оригиналы</h3>
+            <p>Мы работаем напрямую с проверенными производителями и поставщиками.</p>
+        </div>
+        <div class="feature-card">
+            <h3>🚚 Быстрая доставка</h3>
+            <p>Доставим ваш заказ в течение 2 часов по городу.</p>
+        </div>
+        <div class="feature-card">
+            <h3>👩‍⚕️ Консультации</h3>
+            <p>Наши фармацевты всегда готовы помочь с выбором препарата.</p>
+        </div>
+    </div>
+    <div class="about">
+        <h2>О нашей аптеке</h2>
+        <p>«Аптека Здоровье» — это современная информационная система учета лекарственных средств. Мы автоматизировали процессы поставки, контроля сроков годности и продаж, чтобы вы могли быстро находить нужные препараты по форме выпуска, производителю или действующему веществу.</p>
+    </div>
+</body>
+</html>

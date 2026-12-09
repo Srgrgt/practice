@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{.title}}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }
+        .container { background: white; padding: 20px; max-width: 600px; margin: 0 auto; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 5px; }
+        h1 { color: #333; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input, select, textarea { width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .btn-save { background-color: #28a745; color: white; padding: 10px 15px; border: none; border-radius: 4px; margin-top: 15px; cursor: pointer; font-size: 16px; }
+        .btn-cancel { background-color: #6c757d; color: white; padding: 10px 15px; text-decoration: none; border-radius: 4px; display: inline-block; margin-top: 15px; margin-left: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>{{.title}}</h1>
+        <form method="POST" action="{{.action}}">
+            <label>Название препарата:</label>
+            <input type="text" name="name" value="{{.medicine.Name}}" required>
+
+            <label>Форма выпуска:</label>
+            <select name="form">
+                <option value="Таблетки" {{if eq .medicine.Form "Таблетки"}}selected{{end}}>Таблетки</option>
+                <option value="Капсулы" {{if eq .medicine.Form "Капсулы"}}selected{{end}}>Капсулы</option>
+                <option value="Раствор" {{if eq .medicine.Form "Раствор"}}selected{{end}}>Раствор</option>
+                <option value="Мазь" {{if eq .medicine.Form "Мазь"}}selected{{end}}>Мазь</option>
+                <option value="Сироп" {{if eq .medicine.Form "Сироп"}}selected{{end}}>Сироп</option>
+            </select>
+
+            <label>Дозировка (например, 500 мг):</label>
+            <input type="text" name="dosage" value="{{.medicine.Dosage}}" required>
+
+            <label>Цена (руб):</label>
+            <input type="number" name="price" value="{{.medicine.Price}}" required min="0">
+
+            <label>Срок годности (ГГГГ-ММ-ДД):</label>
+            <input type="date" name="expiry" value="{{.medicine.ExpiryDate}}" required>
+
+            <label>Производитель:</label>
+            <select name="manufacturer">
+                {{$currentID := .medicine.ManufacturerID}}
+                {{range .manufs}}
+                <option value="{{.ID}}" {{if eq .ID $currentID}}selected{{end}}>{{.Name}}</option>
+                {{end}}
+            </select>
+
+            <label>Температура хранения (°C):</label>
+            <input type="number" name="temp" value="{{.medicine.StorageTemp}}" required>
+
+            <label>Описание:</label>
+            <textarea name="description" rows="3">{{.medicine.Description}}</textarea>
+
+            <button type="submit" class="btn-save">💾 Сохранить</button>
+            <a href="/" class="btn-cancel">Отмена</a>
+        </form>
+    </div>
+</body>
+</html>

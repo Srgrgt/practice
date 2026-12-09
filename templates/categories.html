@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Категории — Аптека</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f0f7f0; }
+        header { background: #2e7d32; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        header h1 { margin: 0; font-size: 24px; }
+        nav a { color: white; text-decoration: none; margin-left: 20px; font-size: 16px; }
+        nav a:hover { text-decoration: underline; }
+        .cart-badge { background: #c62828; padding: 2px 8px; border-radius: 10px; font-size: 14px; margin-left: 5px; }
+        .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+        h2 { color: #1b5e20; text-align: center; margin-bottom: 30px; }
+        .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+        .cat-card { background: white; padding: 30px; border-radius: 12px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-decoration: none; color: #333; transition: 0.2s; border: 2px solid transparent; }
+        .cat-card:hover { border-color: #2e7d32; transform: translateY(-5px); }
+        .cat-card h3 { margin: 0 0 10px; color: #2e7d32; font-size: 20px; }
+        .cat-card p { margin: 0; color: #777; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🌿 Аптека Здоровье</h1>
+        <nav>
+            <a href="/">Главная</a>
+            <a href="/catalog">Ассортимент</a>
+            <a href="/cart">Корзина <span class="cart-badge">{{.cartCount}}</span></a>
+        </nav>
+    </header>
+    <div class="container">
+        <h2>Выберите категорию товаров</h2>
+        <div class="cat-grid">
+            {{range .categories}}
+            <a href="/catalog/{{.Name}}" class="cat-card">
+                <h3>{{.Name}}</h3>
+                <p>Товаров: {{.Count}}</p>
+            </a>
+            {{end}}
+        </div>
+    </div>
+</body>
+</html>
